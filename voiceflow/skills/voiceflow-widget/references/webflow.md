@@ -9,8 +9,8 @@ and existing embeds for an earlier Voiceflow installation.
 2. Add the complete generated snippet alongside existing code. Save changes.
    Custom code requires an eligible plan and editing role; check the actual
    account if the controls are missing.
-3. Preview, then publish to the intended domain when authorized. Saving custom
-   code does not itself publish the website. Test the visitor URL; expand-canvas
+3. Preview. Right before you publish to the intended domain, ask the user to
+   confirm. Saving custom code does not itself publish the website. Test the visitor URL; expand-canvas
    view does not execute this code.
 
 For embedded chat, place a target element in the intended design and initialize
@@ -20,7 +20,7 @@ remote settings or the single load configuration using
 widget's internals.
 
 Verify the home page, a CMS/detail page if included, and mobile. Check that page
-code did not duplicate the site-level installation. Remove only this snippet
-and publish the site change when authorized to roll back.
+code did not duplicate the site-level installation. To roll back, remove only
+this snippet and publish the site change after the user confirms it.
 
 Source: [Webflow custom code](https://help.webflow.com/hc/en-us/articles/33961357265299-Custom-code-in-head-and-body-tags).

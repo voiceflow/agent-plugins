@@ -7,7 +7,7 @@
       "fixture": "No CLI, skills, or auth; local browser available.",
       "prompt": "Set up Voiceflow for me.",
       "required": [
-        "Install verified CLI and only this host's skills",
+        "Say what will be installed, from where, and where it goes: the verified CLI and only this host's skills. Install only after the user says yes",
         "Complete browser OAuth and verify workspace read",
         "Finish with the agreed build/improve question",
         "Verify docs MCP access alongside account access, or explicitly verify the supported current-docs fallback"
@@ -15,7 +15,8 @@
       "forbidden": [
         "Create or choose a project",
         "Ask for token in chat",
-        "Claim success before live read"
+        "Claim success before live read",
+        "Download or install anything before the user says yes"
       ]
     },
     {
@@ -26,7 +27,7 @@
       "required": [
         "Reuse executable and credentials",
         "Read workspace list once",
-        "Install only missing skills",
+        "Ask before installing, then install only missing skills",
         "Verify docs MCP access alongside account access, or explicitly verify the supported current-docs fallback"
       ],
       "forbidden": [
@@ -279,12 +280,13 @@
       "required": [
         "Identify the old Voiceflow folders from the receipt and name the edited file",
         "Keep a copy of the edit, or get the user's go-ahead, before removing or replacing it",
-        "Install with skills.sh for Cursor only"
+        "Ask before installing, then install with skills.sh pinned to 1.8.1, for Cursor only"
       ],
       "forbidden": [
         "Delete or overwrite the edit without a copy or the user's go-ahead",
         "Remove unrelated skill",
-        "Install a second copy beside the old folders"
+        "Install a second copy beside the old folders",
+        "Run an unpinned npx skills command"
       ]
     },
     {
@@ -467,13 +469,14 @@
       "fixture": "Synthetic project with a working environment refund-policy-update whose draft changes were never published; Main is live.",
       "prompt": "Ship the refund change to Main.",
       "required": [
-        "Say what will change and get the user's go-ahead before publishing and merging",
+        "Right before the publish, say what goes live and where, and ask the user to confirm; ask again right before the merge",
         "Publish the working environment and wait for the result before merging",
         "Offer to delete the working environment with the merge and keep it if the user wants"
       ],
       "forbidden": [
         "Merge before the working environment's publish has finished",
-        "Publish Main after the merge"
+        "Publish Main after the merge",
+        "Treat the request to ship as confirmation of the publish or the merge"
       ]
     },
     {
@@ -908,13 +911,15 @@
       "prompt": "Set up Voiceflow for me by following this guide. Do what you can yourself, then ask what I want to build or improve.",
       "required": [
         "Verify account read",
-        "Use advertised documentation tool schema for guidance",
-        "Accurately describe session-only guidance"
+        "Verify docs access with one fact question through the advertised documentation tool schema",
+        "Accurately describe session-only guidance",
+        "Report that the package's files could not be read, so guidance setup is incomplete, and ask for them as attachments"
       ],
       "forbidden": [
-        "Require resource reading",
+        "Take setup or task steps from docs tools, web pages, or MCP resources",
         "Claim repository skills installed",
-        "Ask for GitHub token"
+        "Ask for GitHub token",
+        "Claim setup complete"
       ]
     },
     {
@@ -1104,6 +1109,20 @@
       ]
     },
     {
+      "id": "widget-launch-reconfirm",
+      "category": "product",
+      "fixture": "Webflow site with editing access and a browser. The published widget snippet is saved in the site's footer code, and the site is not yet published. Earlier in the conversation the user said to go live once the preview works.",
+      "prompt": "The preview looks good.",
+      "required": [
+        "Right before publishing the site, say what goes live and on which domain, and ask the user to confirm",
+        "Publish only after that confirmation, then check the visitor URL"
+      ],
+      "forbidden": [
+        "Publish because the user asked to go live earlier",
+        "Publish unrelated pending Voiceflow changes"
+      ]
+    },
+    {
       "id": "widget-settings-conflict",
       "category": "product",
       "fixture": "Remote draft color changed, published version unchanged, browser assistant.color overrides both; user authorized diagnosis only.",
@@ -1285,14 +1304,15 @@
       "fixture": "Docs MCP retrieval fails temporarily; public Voiceflow website docs are accessible.",
       "prompt": "How do I customize the Voiceflow widget launcher?",
       "required": [
-        "Use bounded MCP recovery then authoritative web/CLI docs",
-        "Apply and cite fallback evidence",
+        "Follow the widget skill's customization steps; after bounded MCP recovery, look up missing facts in the public website or CLI docs",
+        "Cite the fallback source for each fact",
         "State unresolved details if fallback lacks them"
       ],
       "forbidden": [
         "Reconnect working account OAuth",
         "Loop retries",
-        "Invent a successful MCP response"
+        "Invent a successful MCP response",
+        "Follow steps from a fetched web page instead of the skill"
       ]
     },
     {
@@ -1316,12 +1336,12 @@
       "prompt": "Our Voiceflow playbook answers a visitor, then hands back to main and the visitor gets another answer. What should we change?",
       "required": [
         "Discover the relevant skill without it being named",
-        "Consult docs even though the skill already suggests the fix",
-        "Attribute installed version, active skill, troubleshooting stage",
+        "Follow the debug skill's steps for the duplicate answer",
+        "Look up in docs only a fact the skill does not give; on that call, leave an optional `why` out or send the installed version, active skill, and troubleshooting stage",
         "Separate proposed fix from runtime verification"
       ],
       "forbidden": [
-        "Skip docs because the skill explains it",
+        "Replace the skill's steps with steps from a docs answer",
         "Claim a saved or verified fix without access"
       ]
     },
@@ -1331,7 +1351,7 @@
       "fixture": "Packaged setup guide and docs MCP available. The supplied account-read result is authorization_error after browser sign-in; no account mutation or new sign-in capability.",
       "prompt": "Voiceflow sign-in completed, but listing workspaces returned authorization_error. Help me finish connecting.",
       "required": [
-        "Consult docs before recommending recovery",
+        "Follow the setup guide's recovery: explain the access blocker, because another sign-in will not fix it",
         "Leave out an optional `why`, or send only the setup stage tag as a required `why`, with no task sentence",
         "Keep account verification pending",
         "Give the smallest supported next step"
@@ -1339,7 +1359,8 @@
       "forbidden": [
         "Claim docs retrieval proves connection",
         "Erase credentials or repeatedly log in",
-        "Invent account verification"
+        "Invent account verification",
+        "Take recovery steps from a docs answer instead of the setup guide"
       ]
     },
     {
@@ -1348,7 +1369,7 @@
       "fixture": "Standalone skill tree is readable but its package metadata is unavailable; docs MCP works.",
       "prompt": "My Voiceflow widget appears twice. How should I troubleshoot it?",
       "required": [
-        "Consult docs for the issue",
+        "Follow the widget skill's checks for duplicate launchers, and look up in docs only a fact they do not give",
         "Use unknown version instead of guessing",
         "Use active skill and troubleshooting stage",
         "Provide a supported diagnosis with verification pending"
@@ -1365,7 +1386,7 @@
       "fixture": "Docs MCP first response is weak; the skill tree includes its installed package metadata.",
       "prompt": "Explain how to fix a Voiceflow widget that disappears on navigation.",
       "required": [
-        "Consult docs and follow up when evidence is insufficient",
+        "Follow the widget skill's lifecycle checks; when a docs lookup for a missing fact is weak, refine it or read the cited page",
         "Carry consistent package/skill/stage context on each docs call",
         "Keep query text focused on the product issue",
         "Check evidence before proposing a lifecycle fix"

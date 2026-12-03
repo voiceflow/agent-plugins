@@ -16,8 +16,9 @@ preserve its location and do not overwrite an unrelated executable. A version
 older than the baseline may also lack commands the skills use, such as
 `vf workflow add-blocks` or `vf agent add-workflow`.
 
-If absent, follow [the verified CLI install steps](installation.md). Use the
-absolute path they print for the rest of this session if it is not on PATH.
+If absent, follow [the verified CLI install steps](installation.md). They ask
+the user before anything is downloaded. Use the absolute path they print for
+the rest of this session if it is not on PATH.
 
 Make this live read:
 
@@ -87,10 +88,10 @@ or credentials in the repository. Wait for `signed_in`, then repeat the live
 workspace read. A closed browser, expired link, or cancelled login is not success.
 Offer one fresh login attempt if needed.
 
-The callback runs on the CLI's machine. For SSH or containers, first establish
-supported loopback port forwarding using the current CLI instructions. If the
-user's browser cannot reach that listener, explain the limitation and offer
-local setup. Never claim a remote loopback URL has completed authentication.
+The callback runs on the CLI's machine. For SSH or containers, first set up
+loopback port forwarding so the user's browser can reach that listener. Check
+`vf auth login --help` for related options. If the user's browser cannot reach
+that listener, explain the limitation and offer local setup. Never claim a remote loopback URL has completed authentication.
 
 Never ask for passwords, tokens, or secret values in chat. `VF_TOKEN` overrides
 stored OAuth credentials; inspect only its presence, not its value. Explain a

@@ -1,9 +1,10 @@
 # Find the failing stage
 
-For each new Voiceflow widget issue, use the
-[docs MCP workflow](documentation.md) before choosing
-a fix, including symptoms covered below. Inspect the actual install first when
-needed to focus the question; reuse the answer while resolving the same issue.
+Follow the checks below for a widget issue. When you need a fact they do not
+give, such as what a console error or a setting means, look it up with the
+[docs MCP workflow](documentation.md) and cite it. Inspect the actual install
+first when needed to focus the question; reuse the answer while resolving the
+same issue.
 
 Start with one affected URL, expected result, observed result, and whether this
 is an editor preview, site preview, or live site. Inspect the existing install

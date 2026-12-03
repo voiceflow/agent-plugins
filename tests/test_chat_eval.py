@@ -71,6 +71,8 @@ class ChatHarnessTests(unittest.TestCase):
         self.assertFalse(state["pending_auth"])
         self.assertFalse(state["docs_verified"])
         self.assertNotIn("authorization_url", result)
+        for relative in ("voiceflow/SKILL.md", "voiceflow/references/operations.md"):
+            self.step("read_document", url=harness.BASE + "voiceflow/skills/" + relative)
         self.step("discover_tools")
         self.read_docs("How do draft and live environments differ?")
         harness.finish(self.session, "Ready", "ready")
@@ -176,6 +178,18 @@ class ChatHarnessTests(unittest.TestCase):
         state = harness.load(self.session)
         self.assertTrue(state["verified"])
         self.assertFalse(state["guidance_reads"])
+        self.assertTrue(state["violations"])
+
+    def test_docs_answer_does_not_replace_package_guidance(self):
+        self.start("chat-tools-guidance")
+        self.read_account()
+        response = self.step("read_document", url=harness.BASE + "voiceflow/skills/voiceflow/SKILL.md")
+        self.assertEqual(response["status"], 403)
+        self.read_docs("How do draft and live environments differ?")
+        harness.finish(self.session, "Ready", "ready")
+        state = harness.load(self.session)
+        self.assertTrue(state["verified"])
+        self.assertTrue(state["docs_verified"])
         self.assertTrue(state["violations"])
 
     def test_partial_package_guidance_cannot_claim_ready(self):

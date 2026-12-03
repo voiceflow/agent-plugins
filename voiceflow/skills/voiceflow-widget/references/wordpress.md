@@ -8,9 +8,9 @@ theme code, and tag-manager installs first.
 
 Reuse an existing trusted site-wide code-injection facility if one is installed.
 Create one named **Voiceflow widget** entry in its footer/body-end HTML area;
-paste the complete generated snippet, choose the intended pages, and save or
-activate within the user's launch scope. Do not prescribe an unknown plugin or
-ask a nontechnical user to edit PHP as the first step.
+paste the complete generated snippet, and choose the intended pages. Right
+before you save or activate it, ask the user to confirm. Do not prescribe an
+unknown plugin or ask a nontechnical user to edit PHP as the first step.
 
 WordPress.com permits JavaScript on plugin-enabled plans with hosting features
 activated. If code is stripped or the control is absent, check those capabilities

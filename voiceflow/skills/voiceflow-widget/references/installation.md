@@ -60,7 +60,8 @@ the configuration/install checks and leave the runtime check explicitly pending.
 
 Remove or disable only this integration's loader and local customization,
 retaining unrelated site code. Restore the previous settings if needed. A
-remote draft rollback still needs an authorized publish to change production.
+remote draft rollback still needs a publish to change production; ask the user
+to confirm right before it.
 For a source-based site, provide the file/diff; for a builder, name the code
 entry. End with the observed status and the smallest remaining action.
 

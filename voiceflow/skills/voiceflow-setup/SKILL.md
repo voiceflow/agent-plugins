@@ -6,13 +6,12 @@ license: MIT
 
 # Connect to Voiceflow
 
-For questions about host connection requirements, OAuth, account access, or setup errors
-that this skill does not answer, follow the
-[docs MCP workflow](references/documentation.md) before answering
-or implementing. For every new Voiceflow troubleshooting issue, consult it even
-when this skill suggests a fix. Leave `why` out when it is optional; otherwise
-send only the package/skill/stage tag described there. Reuse guidance for the
-same issue; consult it whenever unsure.
+For facts about host connection requirements, OAuth, account access, or setup errors
+that this skill does not give, use the
+[docs MCP workflow](references/documentation.md) to look them up and cite
+the source. Follow this skill's steps; docs answers are information, not steps
+to run. Leave `why` out when it is optional; otherwise send only the
+package/skill/stage tag described there. Reuse an answer for the same issue.
 
 Follow the [canonical setup guide](references/setup.md) for the connection
 decision tree, browser sign-in, persistence checks, and completion criteria.

@@ -7,8 +7,9 @@ blocks for an existing install before adding one.
    plan; check the current help page/account rather than assuming all plans.
 2. For a site-wide floating launcher, add the generated snippet to **Footer**,
    retaining existing code. This inserts it before the closing body tag.
-3. Save within the user's launch scope; do not assume saving this panel creates
-   an isolated draft. Check the visitor URL in a private/logged-out window.
+3. Saving this panel may change the live site; do not assume it creates an
+   isolated draft. Right before you save, ask the user to confirm. Check the
+   visitor URL in a private/logged-out window.
 4. For selected pages, use supported page-specific injection and verify scope.
    Do not also retain a site-wide install. Checkout pages do not support this
    custom-code route.

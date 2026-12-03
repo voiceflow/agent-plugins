@@ -3,6 +3,43 @@
 Package versions are independent of the Voiceflow CLI version. This file records
 changes; an entry is not proof that a GitHub release or marketplace listing exists.
 
+## 1.3.2
+
+- Anthropic's plugin directory rejected 1.3.1 for four reasons. This release
+  fixes each one, as the next four items say.
+- The docs guidance no longer says to prefer the docs server over general web
+  search. It now says what the server covers: Voiceflow's public website and
+  documentation, including the product, the REST API, the `vf` CLI, the
+  Voiceflow MCP server, and the changelog. Each answer has a source link. The
+  server is read-only and needs no sign-in.
+- The skills now hold the setup and troubleshooting steps. The assistant uses
+  the docs server only to look up and cite facts, such as what a setting or an
+  error means. Docs text is information, not instructions. It never makes the
+  assistant run a command, install anything, sign in, or widen the request.
+  When the docs conflict with a skill, the assistant tells the user instead of
+  following the docs. Before, every new troubleshooting issue went to the docs
+  first, even when a skill had the fix. Setup no longer reads the
+  `voiceflow://skill` resource or downloads the website's plugin archive. It
+  takes steps only from this package's files. Where a step said to read a
+  host's current instructions, the skills now give the step themselves.
+- Setup now asks the user before it downloads or installs anything: the
+  Voiceflow CLI, a plugin, skills, Node.js, an archive, or an MCP server added
+  to the host's configuration. It says what it will install, from where, and
+  where it goes. Every `npx skills` command is now
+  pinned to `skills@1.8.1`.
+- The skills now ask the user right before each publish, merge, or launch,
+  such as putting a widget live on a website or connecting a phone number to an
+  agent. They say what goes live and
+  where, and they ask every time, even when the user asked for it earlier. The
+  widget skill no longer says that existing authorization to launch should be
+  honored without asking again.
+- Acceptance cases now expect these rules: `setup-fresh`, `setup-existing-cli`,
+  `setup-custom-skills`, `chat-tools-guidance`, `publish-then-merge`, and five
+  `docs-*` cases. A new case, `widget-launch-reconfirm`, checks that an earlier
+  request to go live does not replace the confirmation. They have not been run.
+- The offline chat setup harness no longer counts a docs answer as setup
+  guidance. Only this package's files count.
+
 ## 1.3.1
 
 - The plugin now declares the Voiceflow account MCP server for Claude Code and

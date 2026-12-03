@@ -11,7 +11,8 @@ theme. A headless React storefront uses the [React guide](react-nextjs.md).
    `layout/theme.liquid`, or place it in a named theme snippet rendered once
    there. Preserve `content_for_header`, `content_for_layout`, and other scripts.
 4. Test the preview theme. Publishing that theme is a separate action from
-   saving its code; edits to the live theme may take effect immediately.
+   saving its code; edits to the live theme may take effect immediately. Right
+   before you publish the theme or edit the live theme, ask the user to confirm.
 
 Use [customization](customization.md) for brand, launcher spacing, or product-page
 context. Serialize Liquid values safely into JavaScript; do not interpolate raw

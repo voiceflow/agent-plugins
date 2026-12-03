@@ -52,14 +52,15 @@ acceptance. Later account changes follow your request and normal host approvals.
 | Connect remote MCP servers | Voiceflow account MCP and browser OAuth; readable skills in the current conversation |
 | Only read web pages | Guided setup instructions; no claim of account access |
 
-The public **Voiceflow Knowledge MCP** supplies current product documentation
-without sign-in alongside either account connection. The assistant consults it
-for unresolved how-tos and every new troubleshooting issue.
+The public **Voiceflow Knowledge MCP** answers product questions from current
+Voiceflow documentation, without sign-in, alongside either account connection.
+The assistant uses it to look up and cite facts, such as what a setting or an
+error means. The skills hold the steps for setup and troubleshooting.
 
 For manual installation, updates, and removal, use the
 [client guide](voiceflow/skills/voiceflow-setup/references/clients.md).
 Hosts without a plugin system install the skills with skills.sh, which needs
-Node.js: `npx skills add voiceflow/agent-plugins`.
+Node.js: `npx skills@1.8.1 add voiceflow/agent-plugins`.
 [Compatibility](docs/compatibility.md) separates package installation, model
 behavior, and real client onboarding. Cursor and live widget-platform paths
 remain experimental.

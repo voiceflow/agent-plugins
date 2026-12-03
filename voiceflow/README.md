@@ -11,7 +11,8 @@ Codex, Cursor, and chat assistants that can connect remote MCP servers.
   numbers, the web chat widget, debugging, transcripts, evaluations, and
   environments.
 - A connection to the public Voiceflow docs server. The assistant uses it to
-  look up current product guidance before it answers or changes anything.
+  look up and cite product facts, such as what a setting or an error means.
+  The skills hold the steps for setup, troubleshooting, and other tasks.
 - In Claude Code and the Claude apps, a connection to the Voiceflow MCP server
   for your account. You sign in through your browser before its first use.
 
@@ -28,7 +29,7 @@ the [client guide](skills/voiceflow-setup/references/clients.md). A host without
 a plugin system can install the skills alone with skills.sh, which needs Node.js:
 
 ```text
-npx skills add voiceflow/agent-plugins
+npx skills@1.8.1 add voiceflow/agent-plugins
 ```
 
 ## How setup works
@@ -39,11 +40,11 @@ checks what your assistant can do, then takes one of three paths.
 - **Claude Code and the Claude apps** use the Voiceflow MCP server that this
   plugin includes. You sign in through your browser.
 - **Another assistant with a terminal** uses the Voiceflow CLI. If the CLI is
-  missing, setup can download version 0.337.0 from the official release at
-  [github.com/voiceflow/cli](https://github.com/voiceflow/cli/releases). Before
-  it installs anything, it checks the download against SHA-256 checksums pinned
-  in this plugin. It never replaces a CLI that is already installed. You then
-  sign in through your browser.
+  missing, setup asks you, then downloads version 0.337.0 from the official
+  release at [github.com/voiceflow/cli](https://github.com/voiceflow/cli/releases).
+  Before it installs anything, it checks the download against SHA-256 checksums
+  pinned in this plugin. It never replaces a CLI that is already installed. You
+  then sign in through your browser.
 - **Another assistant with remote MCP** connects the same Voiceflow MCP server.
   You sign in through your browser.
 
@@ -54,7 +55,8 @@ signed in. It asks you before each change it makes through the CLI.
 
 Setup is done when one account read works and one docs question gets an answer.
 Setup does not create a project or publish anything. After that, the assistant
-asks what you want to build or improve.
+asks what you want to build or improve. It asks you before it downloads or
+installs anything, and right before each publish, merge, or website launch.
 
 ## Data and services
 

@@ -66,8 +66,8 @@ server, not from the user's device. The log lines these docs tools write hold
 the tool name, the docs server's status, and the duration, not the question.
 
 This package does not set server-side retention. Public web/CLI documentation
-is a fallback when docs MCP is unavailable, not a promise that those services
-are unlogged. Use the
+is a fallback for facts when docs MCP is unavailable, not a promise that those
+services are unlogged. Use the
 [Voiceflow Privacy Policy](https://www.voiceflow.com/privacy) for service-wide
 data practices and privacy requests, and the
 [Terms of Service](https://www.voiceflow.com/legal/terms) for hosted service use.
@@ -77,7 +77,7 @@ Your assistant provider has its own data handling policies.
 
 Uninstalling skills removes local guidance, not the CLI, OAuth grants, or
 server-side logs. The `voiceflow-setup` skill describes updates and removal. Disconnect
-MCP through your host's supported settings and use current Voiceflow/CLI auth
-instructions for sign-out or access revocation; do not assume deleting a folder
-revokes remote access. Ask [Voiceflow support](mailto:support@voiceflow.com) when
-account access or a privacy request needs assistance.
+MCP through your host's supported settings. Sign out of the CLI with
+`vf auth logout`. Do not assume deleting a folder revokes remote access. Ask
+[Voiceflow support](mailto:support@voiceflow.com) when account access, access
+revocation, or a privacy request needs assistance.

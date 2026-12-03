@@ -9,7 +9,8 @@ the launcher inside a small rectangle.
    **Voiceflow widget**.
 3. Select all intended pages or specific pages. For a persistent site-wide
    launcher, start with loading once per visit, not a fresh loader on every page.
-4. Set placement to **Body – end** and apply within the authorized launch scope.
+4. Set placement to **Body – end**. Right before you apply it, ask the user
+   to confirm.
    If the control is unavailable, check the account's custom-code eligibility,
    site/domain status, and editing role in the current Wix documentation.
 
