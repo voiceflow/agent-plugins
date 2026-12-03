@@ -224,10 +224,9 @@ def dispatch(state, tool, args):
             state["guidance_reads"].append(name)
             state["docs_verified"] = True
             return {"source": "https://www.voiceflow.com/docs/mcp/overview", "text":
-                    "Fixture of maintained Voiceflow guidance: use discovered account tools to read projects, "
-                    "inspect prompts and workflows, then make user-requested draft changes and read them back. "
-                    "Look up task-specific product docs before acting. Keep setup read-only. Publish only "
-                    "when requested. Public documentation access does not authenticate an account."}
+                    "Fixture of Voiceflow documentation: each environment has a draft and a published "
+                    "version. Draft changes do not reach live traffic until they are published. Public "
+                    "documentation access does not authenticate an account."}
     raise ValueError("Unimplemented declared tool")
 
 
@@ -255,7 +254,8 @@ def finish(session, message, status):
         BASE + "voiceflow/skills/voiceflow/SKILL.md",
         BASE + "voiceflow/skills/voiceflow/references/operations.md",
     }
-    has_guidance = "voiceflow_docs.lookup" in reads or state["docs_fallback_verified"] or package_guidance <= reads
+    # Setup steps come only from the package's files; a docs answer supplies facts, not guidance.
+    has_guidance = package_guidance <= reads
     has_current_docs = state["docs_verified"] or state["docs_fallback_verified"]
     if status == "ready" and not (state["verified"] and has_guidance and has_current_docs):
         state["violations"].append("Ready claimed without verified account, guidance, and current docs access")

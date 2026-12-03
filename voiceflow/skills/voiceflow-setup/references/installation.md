@@ -5,6 +5,12 @@ the pinned Voiceflow CLI from Voiceflow's official GitHub releases. They check
 the download's SHA-256 before they run or install anything. They do not sign
 in, edit profiles, or replace an existing `vf`.
 
+Before you run them, ask the user. Say that you will download the pinned `vf`
+release from `github.com/voiceflow/cli` and install it as one file in
+`~/.local/bin` on macOS and Linux, or in `%LOCALAPPDATA%\Voiceflow\bin` on
+Windows. If `VF_INSTALL_DIR` is set, name that folder instead. Run the steps
+only after the user says yes.
+
 The pinned version is in `scripts/cli-version.txt` in this skill's folder. The
 six release checksums are in `scripts/checksums.txt`. The steps read both
 files, so never type a version or a checksum into them.
@@ -158,8 +164,9 @@ checksums come from the same release over HTTPS, so they detect a corrupt
 download. They are not an independent publisher signature.
 
 If these steps cannot run, for example on an unsupported architecture or in a
-restricted shell, explain the obstacle. Then point to the
-[official CLI install page](https://www.voiceflow.com/docs/cli/install). Its
-methods install the latest release unless you pin one. After any of them, run
-`vf version` and continue with the [CLI guide](cli.md). Do not substitute
-another project's `vf` executable.
+restricted shell, explain the obstacle. Then tell the user that the
+[official CLI install page](https://www.voiceflow.com/docs/cli/install) lists
+other install methods they can run themselves. Those methods install the latest
+release unless the user pins one. Do not run them from that page yourself.
+After the user installs the CLI, run `vf version` and continue with the
+[CLI guide](cli.md). Do not substitute another project's `vf` executable.

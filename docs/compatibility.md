@@ -19,7 +19,7 @@ file installation, observed agent behavior, and real host onboarding.
 | Standalone installer | Removed in 1.1.1. Earlier tests covered install, update, conflict preservation, removal, and rollback | No longer shipped |
 | Product building and debugging | Authorized live CLI/MCP tasks and independent conversation checks | Task-specific evidence with failures and retests retained, not a universal success rate |
 | Widget guides across eight platforms | Documentation review, package checks, and CLI fixtures | Experimental; live website and model acceptance cases remain unrun |
-| Docs MCP use | Eight focused final runs on 0.4.1 with live public docs and simulated account state | Consultation/attribution evidence; not real OAuth or customer-resolution evidence |
+| Docs MCP use | Eight focused final runs on 0.4.1 with live public docs and simulated account state | Consultation/attribution evidence; not real OAuth or customer-resolution evidence. Those runs tested the older rule that sent every troubleshooting issue to the docs first. From 1.3.2 the skills use the docs for facts only; that rule has not been run |
 
 The latest recorded native host versions were Claude Code **2.1.124** and Codex
 CLI **0.170.0**. Minimum supported client versions are not established;

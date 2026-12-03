@@ -10,12 +10,16 @@ The plugin source is this repository: `voiceflow/agent-plugins` on GitHub, or a
 checkout in a stable user-owned directory. A marketplace added from a checkout
 keeps pointing at it, so the checkout must stay in place. To use a checkout,
 replace `voiceflow/agent-plugins` in the commands below with its absolute path.
-The website bundle's `voiceflow.zip` holds the plugin folder but no marketplace
-file, so install from GitHub or a checkout instead.
+The website bundle has no marketplace file, so install from GitHub or a
+checkout instead.
 
 Before installing, look in the host's user skills folder for existing
 `voiceflow` and `voiceflow-*` folders. Folders left by the retired installer are
 covered in [updates and removal](#updates-and-removal).
+
+Then tell the user what you will install, from which source, and for which
+host and scope. Run the commands below only after the user says yes. A request
+to set up Voiceflow is not that yes.
 
 ## Claude Code
 
@@ -70,11 +74,12 @@ marketplace, use skills.sh with the agent name `cursor`.
 
 Use skills.sh for a host without a plugin system, or a host version too old for
 the commands above. It needs Node.js 22.20 or later, because it runs through
-`npx`. Ask before installing Node.js. Install for the current host only, in the
-user's skills folder:
+`npx`. Ask before installing Node.js. `npx` downloads the skills.sh command,
+version 1.8.1, from npm before it runs; name that download when you ask. Install
+for the current host only, in the user's skills folder:
 
 ```sh
-npx skills add voiceflow/agent-plugins --skill '*' -g -a cursor -y
+npx skills@1.8.1 add voiceflow/agent-plugins --skill '*' -g -a cursor -y
 ```
 
 Replace `cursor` with the current host's skills.sh agent name, such as
@@ -101,8 +106,9 @@ still be needed. skills.sh installs only the skills, not server configuration.
 The docs server below is the same one that the plugin declares.
 
 For standalone installs, inspect existing connections first. Reuse a connection
-to the Voiceflow docs server that the user already added. If there is none, add
-it with the URL below, using the current host's supported MCP setup. The URL
+to the Voiceflow docs server that the user already added. If there is none, ask
+the user, then add it with the URL below, using the current host's supported
+MCP setup. The URL
 ends in `logging=off`, so the docs server keeps only anonymous counts for it.
 Keep the URL in quotes in a shell, because `?` is a wildcard in some shells.
 
@@ -120,7 +126,8 @@ not proof that tools are callable in this conversation.
 
 ## Updates and removal
 
-Update and remove plugins through the host, and check its current help first:
+Update and remove plugins through the host, after the user agrees, and check
+the host command's `--help` first:
 
 - Claude Code: `claude plugin update voiceflow@voiceflow-plugins`, and
   `claude plugin uninstall voiceflow@voiceflow-plugins`.
@@ -130,9 +137,10 @@ Update and remove plugins through the host, and check its current help first:
   `codex plugin --help` or the `/plugins` browser.
 - Cursor: **Customize** in the sidebar.
 
-For skills.sh, `npx skills check` lists available updates. For project installs
-it also lists skills with local changes. `npx skills update` installs updates,
-and `npx skills remove` removes skills. Add `-g` for user-folder installs.
+For skills.sh, `npx skills@1.8.1 check` lists available updates. For project
+installs it also lists skills with local changes. `npx skills@1.8.1 update`
+installs updates, and `npx skills@1.8.1 remove` removes skills. Add `-g` for
+user-folder installs. Ask the user before an update or removal.
 An update can replace the user's edits. Before updating, compare the installed
 files with the source, keep a copy of each edited file, and tell the user.
 Removal does not revoke Voiceflow OAuth access or remove the CLI.

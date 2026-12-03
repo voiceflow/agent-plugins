@@ -60,9 +60,9 @@ unless requested.
 
 ## Persistence and visitor context
 
-Choose session behavior deliberately. Follow the current
-[widget API](https://www.voiceflow.com/docs/documentation/deploy/widget/web-chat-api)
-for `assistant.persistence`, `userID`, `launch.event.payload`, and `user` metadata.
+Choose session behavior deliberately. Look up the fields for
+`assistant.persistence`, `userID`, `launch.event.payload`, and `user` metadata
+in the current [widget API](https://www.voiceflow.com/docs/documentation/deploy/widget/web-chat-api).
 Browser identity is user-controlled; it is not proof of authorization to fetch
 private records. Keep authorization checks server-side.
 

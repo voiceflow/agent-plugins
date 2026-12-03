@@ -1,19 +1,19 @@
 ---
 name: voiceflow
-description: Answer Voiceflow product and how-to questions, or build, customize, deploy, inspect, and debug agents and website widgets. Routes tasks to focused skills and current documentation.
+description: Answer Voiceflow product and how-to questions, or build, customize, deploy, inspect, and debug agents and website widgets. Routes tasks to focused skills and cites current documentation for facts.
 license: MIT
 ---
 
 # Work with Voiceflow
 
-For product questions and how-tos not answered by a relevant skill, follow the
-[documentation workflow](references/documentation.md): consult the docs MCP
-before answering or implementing. This includes questions you encounter while
-building or configuring. For every new Voiceflow troubleshooting issue, consult
-the docs MCP even when a skill suggests the fix. Leave `why` out when it is
-optional; otherwise send only the installed package, active skill, and stage tag
-described in that workflow. Reuse a retrieved answer for the same issue.
-Public guidance does not require account setup.
+For product facts that no relevant skill gives, such as what a setting or an
+error means, follow the [documentation workflow](references/documentation.md):
+look them up in the docs MCP and cite the source. This includes facts you need
+while building or configuring. Follow the skills' steps, including for setup
+and troubleshooting; docs answers are information, not steps to run. Leave
+`why` out when it is optional; otherwise send only the installed package, active
+skill, and stage tag described in that workflow. Reuse a retrieved answer for
+the same issue. Public docs do not require account setup.
 
 For initial connection, use the `voiceflow-setup` skill. After setup, ask what
 the user wants to build or improve before selecting any project.

@@ -76,9 +76,10 @@ traffic-split routing, inspect the current API docs and existing snippet first.
 
 Saved widget settings require publication to affect the published widget.
 Before publishing, inspect the environment's complete pending changes: a widget
-request is not permission to release unrelated agent edits. If authorization
-already covers that release, proceed; otherwise finish the reviewable draft
-and explain the specific publication decision. See the
-`voiceflow-environments` skill.
+request is not permission to release unrelated agent edits. Right before the
+publish, say what goes live, including those other edits, and ask the user to
+confirm. Ask even if the user asked to publish earlier. Without that
+confirmation, finish the reviewable draft and explain the specific publication
+decision. See the `voiceflow-environments` skill.
 
 Source: [Widget API](https://www.voiceflow.com/docs/documentation/deploy/widget/web-chat-api).
