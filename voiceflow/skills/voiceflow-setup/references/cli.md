@@ -99,15 +99,12 @@ stale override before changing it.
 
 ## Run the CLI from Codex
 
-Codex runs commands in a sandbox. In its default sandbox `vf` has no network
-access, so a read fails with an error that it could not reach the host. Ask the
-user to approve each `vf` command, or to allow network access for the session.
-The install steps download and write outside the workspace, so they need that
-approval too.
+In Codex, the user installs the CLI and signs in from their own terminal. Give
+them the [install steps](installation.md) and `vf auth login` to run there.
+Then repeat the live workspace read here.
 
-`vf auth login` saves credentials outside the workspace, such as in
-`~/.config/vf/config.yaml`, and the sandbox cannot write there. Ask the user to
-run `vf auth login` in their own terminal instead. Then repeat the live
-workspace read here.
+Codex runs commands in a sandbox that has no network access by default. A `vf`
+command can then fail with an error that it could not reach the host. Report
+the command and the error. Leave the sandbox and network settings as they are.
 
 Return to [guidance and completion](setup.md#3-make-guidance-available-in-this-host).

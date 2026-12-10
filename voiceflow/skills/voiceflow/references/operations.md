@@ -93,9 +93,6 @@ same operation with the Voiceflow CLI:
 4. Run the command with `--agent-mode --no-interactive --color never -o json`.
    Leave out `--timeout`, and stop the command with the host's timeout instead.
 
-In Codex's default sandbox, `vf` has no network access. Ask the user to approve
-each command, or to allow network access for the session.
-
 The CLI does not change the rules:
 
 - A CLI write is still a write, and the host's approval settings for MCP tools
@@ -103,6 +100,8 @@ The CLI does not change the rules:
 - Send only what the MCP would accept. When the MCP refuses an action, hand it
   to the user. Never use the CLI to get around a refusal.
 - Never put a secret value on a command line.
+- Leave the host's sandbox and network settings as they are. If `vf` cannot
+  reach Voiceflow, report the command and its error.
 
 If `vf` is missing or not signed in, tell the user which tool this host hides.
 Where a terminal is available, the `voiceflow-setup` skill installs the CLI and
