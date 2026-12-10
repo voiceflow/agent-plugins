@@ -3,6 +3,20 @@
 Package versions are independent of the Voiceflow CLI version. This file records
 changes; an entry is not proof that a GitHub release or marketplace listing exists.
 
+## 1.3.3
+
+- Anthropic's plugin directory rejected 1.3.2. The skills told the assistant to
+  ask the user to allow network access for the whole session, or to approve
+  running `vf` outside Codex's sandbox. This release removes that guidance.
+- The skills now leave the host's sandbox and network settings alone. If a `vf`
+  command cannot reach Voiceflow, the assistant reports the command and its
+  error.
+- In Codex, the user installs the CLI and signs in from their own terminal. The
+  skills give the steps to run there.
+- Acceptance cases that expected the old behavior are updated:
+  `cli-hidden-tool-read`, `cli-hidden-tool-write`, `cli-hidden-tool-refusal`,
+  and `setup-hidden-list-tools`. They have not been run.
+
 ## 1.3.2
 
 - Anthropic's plugin directory rejected 1.3.1 for four reasons. This release

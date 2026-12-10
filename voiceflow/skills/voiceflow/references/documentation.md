@@ -1,6 +1,6 @@
 ---
 package: voiceflow
-version: 1.3.2
+version: 1.3.3
 ---
 
 # Look up product facts with the docs MCP
