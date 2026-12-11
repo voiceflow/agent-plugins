@@ -102,11 +102,14 @@ Contact: support@voiceflow.com
 `scripts/openai/review.json` holds five positive and three negative cases. A
 positive case has `description`, `prompt`, `tools_triggered`, and
 `expected_behavior`. A negative case has `description`, `prompt`, and
-`expected_behavior`. Name only tools the plain URL serves, such as
-`vf_project_list`, `vf_agent_read_instructions`, `vf_knowledge_base_query`,
+`expected_behavior`. Name only tools in the groups that `toolsets` lists in
+`scripts/openai/mcp.json`, such as `vf_workspace_list`, `vf_project_list`,
+`vf_agent_read_instructions`, `vf_knowledge_base_query`,
 `vf_transcript_search`, `vf_transcript_get`, `vf_variable_list`, and
-`vf_variable_create`. Never name the dynamic-mode `vf_call_*` tools.
-`tests/test_openai_package.py` checks the cases against the surface snapshot.
+`vf_variable_create`, plus tools the server always lists, such as
+`vf_get_started`. Never name the dynamic-mode `vf_call_*` tools.
+`tests/test_openai_package.py` checks the cases against the surface snapshot
+and the `toolsets` groups.
 
 ## Demo video
 

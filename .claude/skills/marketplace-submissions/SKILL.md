@@ -21,7 +21,8 @@ current. Never press submit or publish, and never change DNS.
   the team's status channel, the review workspace name, and where the registry
   key is kept, in `.submissions/private.md`. Read it when it exists.
 - **Pin downloaded tools** to a version at least two weeks old and verify its
-  checksum, for example `skills@1.8.1` and `mcp-publisher` 1.8.7.
+  checksum, for example `skills@1.8.1`. CI installs `mcp-publisher` through
+  `scripts/install_mcp_publisher.sh`, which pins its version and checksum.
 - **Answer form questions per screenshot.** Give a table of field and value,
   paste blocks for long text, and the character count when the form shows a
   limit. Verify URLs and tool lists live before you give them.
