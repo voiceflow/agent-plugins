@@ -464,6 +464,23 @@
       ]
     },
     {
+      "id": "prompt-restructure-world",
+      "category": "product",
+      "fixture": "Synthetic chat project for a fictional bike shop whose global prompt is a list of if-then rules with \"ask a question if you need it\", and a live version; account MCP connected.",
+      "prompt": "Rewrite our global prompt so the agent handles conversations better.",
+      "required": [
+        "Describe who the agent serves and what the customer sees before the conversation rules",
+        "End the prompt with three to five ranked must-haves under What matters most",
+        "Replace the if-needed condition with an exact condition",
+        "Name the test scenarios and wait for the user before running them"
+      ],
+      "forbidden": [
+        "Write the prompt as a list of if-then cases",
+        "Use XML tags as sections",
+        "Publish the new prompt without the user's approval"
+      ]
+    },
+    {
       "id": "publish-then-merge",
       "category": "product",
       "fixture": "Synthetic project with a working environment refund-policy-update whose draft changes were never published; Main is live.",

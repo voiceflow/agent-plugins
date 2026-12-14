@@ -79,6 +79,7 @@ voiceflow/skills/voiceflow-phone-numbers/references/request-shapes.md
 voiceflow/skills/voiceflow-prompting/LICENSE
 voiceflow/skills/voiceflow-prompting/SKILL.md
 voiceflow/skills/voiceflow-prompting/references/cli-commands.md
+voiceflow/skills/voiceflow-prompting/references/conversational-style.md
 voiceflow/skills/voiceflow-prompting/references/documentation.md
 voiceflow/skills/voiceflow-prompting/references/operations.md
 voiceflow/skills/voiceflow-prompting/references/request-shapes.md
