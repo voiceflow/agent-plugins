@@ -61,7 +61,7 @@ Later changes to the Creator skill library are adapted by a scheduled sync.
 Each sync applies only what changed since the last synced revision, with the
 same removals as the review above. Public-only skills and public edits stay
 unless a newer source change contradicts them. The last sync covered revision
-`e13dd5736d4f9be17a09cb283ab521314d075278` from 2026-12-11;
+`65961f37ce3e45880fe31cc549cfc4a5b7134495` from 2026-12-19;
 [creator-sync.json](creator-sync.json) holds the sync state.
 
 ## Packaging references

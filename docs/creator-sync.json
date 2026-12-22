@@ -1,12 +1,12 @@
 {
-  "creator_revision": "e13dd5736d4f9be17a09cb283ab521314d075278",
-  "creator_revision_date": "2026-12-11",
-  "creator_skills_tree": "8524cbc921f160c1e2667fb48be34875a0bc21dc",
+  "creator_revision": "65961f37ce3e45880fe31cc549cfc4a5b7134495",
+  "creator_revision_date": "2026-12-19",
+  "creator_skills_tree": "d0efde0bd8fc13d60cad485973887e87643a32e0",
   "schema": 1,
   "surface": {
     "cli": "0.337.0",
     "mcp": "voiceflow/cli v0.337.0 .speakeasy/out.openapi.yaml",
     "sha256": "bb493adb86a42c12b1731b6d2502467ddfd13c648ff5d28d0d9d7eff4c2ed133"
   },
-  "synced_at": "2026-12-14"
+  "synced_at": "2026-12-21"
 }
